@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inco Live Demo - Confidential Computing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            background: linear-gradient(135deg, #020B20 0%, #05225F 50%, #79A2F8 100%);
+            color: #FFFFFF; min-height: 100vh; padding: 20px;
+        }
+        .container { 
+            max-width: 900px; margin: 0 auto; 
+            background: rgba(255,255,255,0.05); 
+            backdrop-filter: blur(20px); border-radius: 24px; 
+            padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            border: 1px solid rgba(54, 115, 245, 0.2);
+        }
+        h1 { 
+            background: linear-gradient(135deg, #3673F5 0%, #79A2F8 50%, #BCD0FC 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle { font-size: 1.2rem; text-align: center; opacity: 0.9; margin-bottom: 40px; }
+        
+        .input-group { margin-bottom: 25px; }
+        input { 
+            width: 100%; padding: 18px 24px; border: 2px solid rgba(54,115,245,0.3);
+            border-radius: 16px; font-size: 18px; background: rgba(255,255,255,0.1);
+            color: white; backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        input::placeholder { color: rgba(255,255,255,0.6); }
+        input:focus { border-color: #3673F5; outline: none; box-shadow: 0 0 0 4px rgba(54,115,245,0.2); }
+        
+        button { 
+            width: 100%; padding: 18px 24px; margin: 15px 0; border: none;
+            border-radius: 16px; font-size: 18px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; backdrop-filter: blur(10px);
+        }
+        .btn-primary { 
+            background: linear-gradient(135deg, #3673F5 0%, #79A2F8 100%);
+            color: white; box-shadow: 0 10px 30px rgba(54,115,245,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(54,115,245,0.5); }
+        
+        #balance { 
+            text-align: center; padding: 30px; margin: 30px 0;
+            background: linear-gradient(135deg, rgba(63,244,128,0.2), rgba(127,248,170,0.1));
+            border: 2px solid rgba(63,244,128,0.3); border-radius: 20px;
+            font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 700;
+        }
+        .encrypted { 
+            color: #3FF480; font-family: 'SF Mono', monospace; 
+            text-shadow: 0 0 10px rgba(63,244,128,0.5);
+        }
+        
+        .log { 
+            background: rgba(255,255,255,0.05); border-radius: 16px; 
+            padding: 25px; margin: 30px 0; max-height: 400px; overflow-y: auto;
+            border-left: 5px solid #3673F5;
+        }
+        .log p { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .log p:last-child { border-bottom: none; }
+        
+        .features { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; margin: 40px 0;
+        }
+        .feature { 
+            background: rgba(255,255,255,0.05); padding: 20px; border-radius: 16px;
+            text-align: center; border: 1px solid rgba(54,115,245,0.2);
+        }
+        
+        .footer { 
+            text-align: center; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 40px; font-size: 0.9rem; opacity: 0.8;
+        }
+        .footer a { color: #3FF480; text-decoration: none; font-weight: 600; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Inco Live Demo</h1>
+        <p class="subtitle">Confidential Wallet - Encrypted data, private computations</p>
+        
+        <div id="balance">Encrypted Balance: Loading...</div>
+        
+        <div class="input-group">
+            <input type="number" id="amount" placeholder="Enter amount (e.g. 100)" min="1">
+            <button class="btn-primary" onclick="addFunds()">💰 Add Funds</button>
+        </div>
+        
+        <div class="input-group">
+            <input type="number" id="transferAmt" placeholder="Transfer amount">
+            <button class="btn-primary" onclick="transfer()">🔄 Confidential Transfer</button>
+        </div>
+        
+        <div id="log" class="log"></div>
+        
+        <div class="features">
+            <div class="feature">
+                <h4>🔐 Encrypted State</h4>
+                <p>Your balance stays private on-chain</p>
+            </div>
+            <div class="feature">
+                <h4>⚡ Confidential Compute</h4>
+                <p>Math works on encrypted data</p>
+            </div>
+            <div class="feature">
+                <h4>🌐 Real Inco Tech</h4>
+                <p>Simulates FHE + TEE workflow</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Built by [Mobin]</strong></p>
+            <p> 𝕏  <a href="https://x.com/CryptoMobin11" target="_blank">@CryptoMobin11</a></p>
+            <p>💬 <a href="Mobinomeransari@gmail.com">Contact for support & custom demos</a></p>
+            <p><small><a href="https://docs.inco.org/" target="_blank">Inco Docs</a> | <a href="https://www.inco.org/" target="_blank">Inco Network</a></small></p>
+        </div>
+    </div>
+
+    <script>
+        let encryptedBalance = 0;
+        const logEl = document.getElementById('log');
+        const balanceEl = document.getElementById('balance');
+
+        function log(msg) {
+            logEl.innerHTML += `<p>📊 ${new Date().toLocaleTimeString()}: ${msg}</p>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function encrypt(amount) { return amount ^ 42; }
+        function decrypt(enc) { return enc ^ 42; }
+
+        function addFunds() {
+            const amt = parseFloat(document.getElementById('amount').value) || 0;
+            if (amt <= 0) return log('❌ Invalid amount!');
+            
+            const encAmt = encrypt(amt);
+            encryptedBalance += encAmt;
+            updateBalance();
+            log(`✅ Added ${amt} | Encrypted: <code class="encrypted">${encAmt.toString(16).toUpperCase()}</code>`);
+            document.getElementById('amount').value = '';
+        }
+
+        function transfer() {
+            const amt = parseFloat(document.getElementById('transferAmt').value) || 0;
+            const plainBal = decrypt(encryptedBalance);
+            if (amt > plainBal || amt <= 0) return log('❌ Insufficient balance!');
+            
+            const encAmt = encrypt(amt);
+            encryptedBalance -= encAmt;
+            updateBalance();
+            log(`✅ Transferred ${amt} | New enc bal: <code class="encrypted">${encryptedBalance.toString(16).toUpperCase()}</code>`);
+            document.getElementById('transferAmt').value = '';
+        }
+
+        function updateBalance() {
+            const plainBal = decrypt(encryptedBalance);
+            balanceEl.innerHTML = `
+                <div>🔒 Encrypted: <code class="encrypted">${encryptedBalance.toString(16).toUpperCase()}</code></div>
+                <div style="font-size: 1.2em; margin-top: 10px;">💵 Private Balance: ${plainBal}</div>
+            `;
+        }
+
+        log('🚀 Demo ready! Try adding funds and confidential transfers.');
+        updateBalance();
+    </script>
+</body>
+</html>
